@@ -1,8 +1,8 @@
 {
 	"InstallScripts" : 
 	[
-		"/home/azyan/MCI/Homework_02/build/Debug/cmake_install.cmake",
-		"/home/azyan/MCI/Homework_02/build/Debug/cmake/stm32cubemx/cmake_install.cmake"
+		"/home/huzaifah/Downloads/MCI-main/Homework_02/build/Debug/cmake_install.cmake",
+		"/home/huzaifah/Downloads/MCI-main/Homework_02/build/Debug/cmake/stm32cubemx/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

@@ -127,6 +127,10 @@ int main(void)
   snprintf(msg, sizeof msg, "# gyro WHO_AM_I = 0x%02X (D4 = L3GD20, D3 = I3G4250D)\r\n",
            IMU_GyroWhoAmI());
   Telemetry_Print(msg);
+  snprintf(msg, sizeof msg, "# axes: up=%c fwd=%c gyro=%c angle_sign=%+d gyro_sign=%+d\r\n",
+           "XYZ"[ACC_UP_AXIS], "XYZ"[ACC_FWD_AXIS], "XYZ"[GYRO_AXLE_AXIS],
+           (int)ANGLE_SIGN, (int)GYRO_SIGN);
+  Telemetry_Print(msg);
 
   Telemetry_Print("# calibrating gyro - keep the robot STILL...\r\n");
   HAL_GPIO_WritePin(GPIOE, LD4_Pin, GPIO_PIN_SET);
