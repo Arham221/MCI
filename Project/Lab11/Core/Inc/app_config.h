@@ -53,9 +53,9 @@
  * error = angle - setpoint ; positive output drives the wheels "forward" (= under the tilt). */
 #define PID_KP_DEFAULT      55.0f   /* counts per degree                                */
 #define PID_KI_DEFAULT      0.0f    /* counts per (degree * second) -- start at 0 (PD)  */
-#define PID_KD_DEFAULT      2.5f    /* counts per (degree / second)                     */
+#define PID_KD_DEFAULT      5.0f    /* counts per (degree / second); was 2.5 - more damping */
 #define SETPOINT_DEFAULT    0.0f    /* degrees; type "z" while holding the robot at its balance point */
-#define PID_OUT_LIMIT       600.0f  /* = TIM3 ARR (100 % duty)                          */
+#define PID_OUT_LIMIT       999.0f  /* = PWM_MAX (100 % duty)                          */
 #define PID_I_LIMIT         300.0f  /* anti-windup clamp on the integral contribution   */
 
 /* ======================= Safety / arming ======================= */
@@ -65,8 +65,10 @@
 /* ======================= Motors (TB6612FNG on the shield) ======================= */
 #define PWM_MAX             999     /* TIM3 ARR                                          */
 #define MOTOR_DEADZONE      40       /* duty below which the wheels don't turn; measure with "m <   >" */
-#define MOTOR_MAX_DUTY      350     /* maximum duty sent to the motors (35 %) */
+#define MOTOR_MAX_DUTY      900     /* max duty to the motors (90 %); was 350 = too little authority */
 #define MOTOR_L_INVERT      0       /* set to 1 if this wheel turns the wrong way for "m 300" */
 #define MOTOR_R_INVERT      0
+#define MOTOR_ZERO_BAND     5.0f    /* PID output smaller than +-5 counts -> motor off.
+                                     * Stops the +40/-40 duty chatter around upright. */
 
 #endif /* APP_CONFIG_H */

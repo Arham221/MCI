@@ -39,8 +39,8 @@ void Motor_Set(Motor_Id_t id, float speed)
 
   GPIO_PinState in1 = GPIO_PIN_RESET, in2 = GPIO_PIN_RESET;
   float mag = speed;
-  if (speed > 0.5f)       { in1 = GPIO_PIN_SET; }
-  else if (speed < -0.5f) { in2 = GPIO_PIN_SET; mag = -speed; }
+  if (speed > MOTOR_ZERO_BAND)       { in1 = GPIO_PIN_SET; }
+  else if (speed < -MOTOR_ZERO_BAND) { in2 = GPIO_PIN_SET; mag = -speed; }
   else                    { mag = 0.0f; }
 
   /* Dead-zone compensation: map (0, PWM_MAX] onto (MOTOR_DEADZONE, PWM_MAX] so small
