@@ -49,6 +49,7 @@ void Motor_Set(Motor_Id_t id, float speed)
   if (mag > 0.0f) {
     if (mag > PWM_MAX) mag = PWM_MAX;
     duty = (uint32_t)(MOTOR_DEADZONE + mag * (PWM_MAX - MOTOR_DEADZONE) / (float)PWM_MAX);
+        if (duty > MOTOR_MAX_DUTY) duty = MOTOR_MAX_DUTY;
   }
 
   HAL_GPIO_WritePin(m->in1_port, m->in1_pin, in1);

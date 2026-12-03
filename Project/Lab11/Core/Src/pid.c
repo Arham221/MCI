@@ -21,7 +21,7 @@ void PID_Init(PID_t *c, float kp, float ki, float kd, float out_limit, float i_l
 
 void PID_Reset(PID_t *c)
 {
-  c->p_term = c->i_term = c->d_term = c->out = 0.0f;
+  c->p_term = c->i_term = c->d_term = c->out = 0.0f;c->rate_f = 0.0f; 
 }
 
 float PID_Update(PID_t *c, float setpoint, float measurement, float meas_rate, float dt)
@@ -29,7 +29,8 @@ float PID_Update(PID_t *c, float setpoint, float measurement, float meas_rate, f
   float error = measurement - setpoint;
 
   c->p_term = c->kp * error;
-  c->d_term = c->kd * meas_rate;            /* d(error)/dt = d(angle)/dt = gyro rate */
+  c->rate_f += 0.3f * (meas_rate - c->rate_f);   /* 1st-order low-pass, ~12 Hz at 200 Hz */
+  c->d_term  = c->kd * c->rate_f;
 
   /* Anti-windup 1: conditional integration - stop integrating while the output is
    * saturated and the error would push it further into saturation. */

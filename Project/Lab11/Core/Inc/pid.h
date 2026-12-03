@@ -11,6 +11,7 @@ typedef struct {
   float i_limit;        /* |integral contribution| clamp (anti-windup)      */
   /* state / last terms (handy for telemetry) */
   float p_term, i_term, d_term, out;
+  float rate_f;         /* low-pass filtered rate for the D term */
 } PID_t;
 
 void  PID_Init(PID_t *c, float kp, float ki, float kd, float out_limit, float i_limit);
