@@ -51,9 +51,9 @@
 /* ======================= PID controller ======================= */
 /* Output units: PWM counts (-999..+999).  Angle in degrees, rate in deg/s.
  * error = angle - setpoint ; positive output drives the wheels "forward" (= under the tilt). */
-#define PID_KP_DEFAULT      55.0f   /* counts per degree                                */
-#define PID_KI_DEFAULT      0.0f    /* counts per (degree * second) -- start at 0 (PD)  */
-#define PID_KD_DEFAULT      5.0f    /* counts per (degree / second); was 2.5 - more damping */
+#define PID_KP_DEFAULT      40.0f   /* counts per degree                                */
+#define PID_KI_DEFAULT      3.0f    /* counts per (degree * second) -- start at 0 (PD)  */
+#define PID_KD_DEFAULT      -0.4f    /* counts per (degree / second); was 2.5 - more damping */
 #define SETPOINT_DEFAULT    0.0f    /* degrees; type "z" while holding the robot at its balance point */
 #define PID_OUT_LIMIT       999.0f  /* = PWM_MAX (100 % duty)                          */
 #define PID_I_LIMIT         300.0f  /* anti-windup clamp on the integral contribution   */
